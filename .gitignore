@@ -1,0 +1,11 @@
+# Nagy AI modell fájlok - NEM kerülnek fel a GitHubra
+AI_MODELS_ASR.zip
+AI_MODELS_TRANSLATION.zip
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Esetleges ideiglenes fájlok
+*.psd
+*.rar
