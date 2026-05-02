@@ -9,3 +9,7 @@ __pycache__/
 # Esetleges ideiglenes fájlok
 *.psd
 *.rar
+# Word ideiglenes fájlok
+~$*.docx
+# Windows thumbnail cache
+Thumbs.db
