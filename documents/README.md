@@ -1,106 +1,101 @@
-AI Offline Media Processing Pipeline
-A fully offline AI processing pipeline for speech recognition, translation, and intelligent post-processing of videos and documents.
+# AI Offline Translator Pipeline
 
-The system automatically processes files placed into a monitored folder and performs:
+Offline AI rendszer dokumentumok és videó feliratok fordítására.
 
-speech-to-text transcription (ASR)
+## Mi ez?
 
-machine translation
+Ez egy telepíthető rendszer, amely:
 
-domain-specific dictionary processing
+- dokumentumokat fordít (txt, pdf, docx)
+- videókhoz feliratot készít és fordít
+- offline működésre optimalizált
+- több fordító modellt támogat (Marian, M2M100, DeepL)
 
-AI-based linguistic refinement
+A teljes rendszer a telepítés során épül fel.
 
-automatic output file organization
+---
 
-The pipeline is controlled via a graphical user interface (GUI) and can run fully offline (except when optional online translation services are used).
+## Gyors indítás (Quick Start)
 
-Key Features
-✅ Fully offline AI processing
+1. Töltsd le a repository-t
+2. Futtasd:
 
-✅ Automatic watch-folder pipeline
 
-✅ Speech recognition using Faster-Whisper
-
-✅ Multiple translation engines (MarianMT, M2M100, DeepL)
-
-✅ Domain-specific dictionary system
-
-✅ AI stylistic refinement (Ollama / Gemma)
-
-✅ Simple GUI control panel
-
-✅ Automatic project folder management
-
-✅ Versioned development environment
-
-✅ Recovery tools for interrupted processing
-
-Installation
-The installation is handled by the automated installer located in the pythonini folder.
-Run the installer with:
-
-bash
 setup.bat
-The installer will:
 
-create the required directory structure,
 
-unpack Python modules and AI models (if available),
+3. Kövesd az utasításokat
 
-install dependencies,
+A telepítés után a rendszer automatikusan:
+- létrehozza a könyvtárstruktúrát
+- telepíti a szükséges Python környezetet
+- letölti a szükséges modelleket
 
-generate the .env configuration file,
+---
 
-create a desktop shortcut (START_AI.bat).
+## Hogyan működik?
 
-Important note about the models:
-The large AI models (AI_MODELS_ASR.zip, AI_MODELS_TRANSLATION.zip)
-are not part of this repository due to their size. If they are missing,
-the pipeline will automatically download the required models from Hugging Face
-the first time they are needed, provided an internet connection is available.
-After download, the system will run fully offline again.
+A rendszer file-alapú:
 
-System Requirements
-Software	Purpose
-Python 3.11+	Runtime environment
-FFmpeg	Media processing
-Ollama	Local AI text refinement
-gemma2:9b model	Recommended LLM for refinement
-(Optional: DeepL API key for cloud translation.)
 
-Usage
-Launch the system using the desktop shortcut or directly with:
+watch-dir -> work-dir -> output
 
-bash
-START_AI.bat
-This script automatically detects whether it is running from the development (pythonnew) or production (python) environment, activates the virtual environment, and starts the GUI and the processing pipeline.
 
-Place files to be processed in the data/watch-dir folder; finished outputs will appear in the destination folder defined in the .env file.
+1. bemeneti file bemásolása a watch mappába
+2. automatikus feldolgozás
+3. eredmény a work mappában
 
-Documentation
-Detailed documentation is available in the documents folder:
+---
 
-ARCHITECTURE.md – System architecture overview
+## Támogatott formátumok
 
-CONFIGURATION.md – Configuration guide
+Dokumentum:
+- txt
+- pdf
+- docx
 
-DEVELOPER.md – Developer documentation
+Videó:
+- mp4
+- mkv
+- avi
+- mov
+- srt
 
-HUMAN_COMFORT.md – Subtitle comfort optimizer
+---
 
-INSTALLATION.md – Installation guide
+## Fordító motorok
 
-PIPELINE_FLOW.md – Internal processing flow
+- MarianMT (offline)
+- M2M100 (offline)
+- DeepL (online, opcionális)
 
-SCRIPT_MAP.md – Code structure map
+---
 
-License
-This project is licensed under the MIT License – see the LICENSE file for details.
+## Fontos megjegyzés
 
-Contributing
-Contributions are welcome! Please read CONTRIBUTING.md for guidelines on how to get involved.
+A repository NEM tartalmaz minden modellt.
 
-Contact / Author
-Independent AI system developed as an experimental offline AI pipeline for automated translation workflows.
+A modellek:
+- telepítéskor töltődnek le
+- vagy helyben kerülnek használatra
 
+Ez csökkenti a repository méretét.
+
+---
+
+## Projekt struktúra (telepítés után)
+
+
+AI_HOME/
+├── python/
+├── pythonnew/
+├── models_asr/
+├── models_translation/
+├── data/
+
+
+---
+
+## License
+
+MIT
